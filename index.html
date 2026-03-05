@@ -1,0 +1,835 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>Feliz aniversário ❤️</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg1:#2a0011;
+      --bg2:#6a0033;
+      --card: rgba(255,255,255,.10);
+      --card2: rgba(255,255,255,.08);
+      --stroke: rgba(255,255,255,.14);
+      --text:#fff;
+      --muted: rgba(255,255,255,.78);
+      --gold:#f7d77a;
+      --pink:#ff5aa5;
+      --red:#ff2b5a;
+      --shadow: 0 18px 60px rgba(0,0,0,.45);
+      --radius: 22px;
+    }
+
+    *{ box-sizing:border-box; }
+    html,body{ height:100%; }
+    body{
+      margin:0;
+      color:var(--text);
+      font-family:Poppins, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: radial-gradient(1200px 700px at 20% 10%, #7c003c 0%, transparent 55%),
+                  radial-gradient(900px 700px at 80% 30%, #ff2b5a33 0%, transparent 60%),
+                  linear-gradient(160deg, var(--bg1), var(--bg2));
+      overflow-x:hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Fundo: corações flutuando */
+    .bg { position:fixed; inset:0; pointer-events:none; z-index:0; }
+    .glow{
+      position:absolute; inset:-20%;
+      background: radial-gradient(circle at 30% 20%, rgba(255,90,165,.18), transparent 55%),
+                  radial-gradient(circle at 70% 40%, rgba(247,215,122,.14), transparent 55%),
+                  radial-gradient(circle at 40% 80%, rgba(255,43,90,.10), transparent 55%);
+      filter: blur(12px);
+      animation: floatGlow 10s ease-in-out infinite alternate;
+    }
+    @keyframes floatGlow{ from{ transform: translateY(0); } to{ transform: translateY(-20px); } }
+
+    .heart{
+      position:absolute;
+      font-size: 22px;
+      opacity:.75;
+      filter: drop-shadow(0 10px 14px rgba(0,0,0,.28));
+      animation: rise linear forwards;
+      transform: translateZ(0);
+    }
+    @keyframes rise{
+      from{ transform: translateY(20vh) scale(.8); opacity:0; }
+      10%{ opacity:.85; }
+      to{ transform: translateY(-120vh) scale(1.3); opacity:0; }
+    }
+
+    /* Topbar */
+    .topbar{
+      position:sticky; top:0; z-index:10;
+      display:flex; align-items:center; justify-content:space-between;
+      padding: 14px 14px;
+      background: linear-gradient(180deg, rgba(0,0,0,.25), rgba(0,0,0,0));
+      backdrop-filter: blur(10px);
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px;
+      font-weight:800; letter-spacing:.3px;
+    }
+    .brand .icon{
+      width:36px; height:36px; border-radius:12px;
+      display:grid; place-items:center;
+      background: linear-gradient(135deg, rgba(255,255,255,.18), rgba(255,255,255,.06));
+      border: 1px solid var(--stroke);
+      box-shadow: var(--shadow);
+    }
+
+    .wrap{
+      position:relative;
+      z-index:1;
+      padding: 14px 14px 90px;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    .view{ display:none; }
+    .view.active{ display:block; animation: in .5s ease both; }
+    @keyframes in{
+      from{ opacity:0; transform: translateY(10px); }
+      to{ opacity:1; transform: translateY(0); }
+    }
+
+    .card{
+      background: linear-gradient(135deg, var(--card), var(--card2));
+      border: 1px solid var(--stroke);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 18px;
+    }
+
+    .kicker{
+      margin:0 0 8px;
+      color: var(--gold);
+      font-weight:700;
+      letter-spacing:.12em;
+      text-transform:uppercase;
+      font-size: .78rem;
+    }
+
+    .title{
+      margin: 2px 0 8px;
+      font-family: "Great Vibes", cursive;
+      font-size: clamp(2.2rem, 7vw, 3.2rem);
+      line-height: 1.02;
+      text-shadow: 0 10px 30px rgba(0,0,0,.35);
+    }
+
+    .subtitle{ margin:0 0 16px; color:var(--muted); font-size: 1rem; }
+
+    .row{ display:flex; gap:12px; align-items:center; justify-content:space-between; flex-wrap:wrap; }
+    .muted{ color: var(--muted); margin:6px 0 0; }
+
+    /* Buttons */
+    .btn{
+      border: 1px solid var(--stroke);
+      border-radius: 16px;
+      padding: 12px 14px;
+      color: var(--text);
+      background: rgba(255,255,255,.08);
+      font-weight: 800;
+      letter-spacing:.2px;
+      display:inline-flex; align-items:center; gap:10px;
+      cursor:pointer;
+      user-select:none;
+      box-shadow: 0 12px 30px rgba(0,0,0,.28);
+      transition: transform .12s ease, filter .12s ease, background .12s ease;
+    }
+    .btn:active{ transform: translateY(1px) scale(.99); }
+    .btn.primary{
+      background: linear-gradient(135deg, rgba(255,43,90,.92), rgba(255,90,165,.82));
+      border-color: rgba(255,255,255,.18);
+    }
+    .btn.gold{
+      background: linear-gradient(135deg, rgba(247,215,122,.92), rgba(255,90,165,.26));
+      color: #2a0011;
+      border-color: rgba(255,255,255,.25);
+    }
+    .btn.ghost{
+      background: rgba(255,255,255,.06);
+      box-shadow:none;
+    }
+
+    /* Quiz */
+    .pill{
+      display:inline-flex; gap:8px; align-items:center;
+      font-size:.86rem;
+      padding:8px 10px;
+      border-radius: 999px;
+      border:1px solid var(--stroke);
+      background: rgba(255,255,255,.06);
+      color: var(--muted);
+    }
+
+    .progress{
+      height: 10px;
+      background: rgba(255,255,255,.10);
+      border:1px solid var(--stroke);
+      border-radius: 999px;
+      overflow:hidden;
+      margin: 12px 0 14px;
+    }
+    .progress > div{
+      height:100%;
+      width: 0%;
+      background: linear-gradient(90deg, rgba(247,215,122,.95), rgba(255,90,165,.9));
+      border-radius: 999px;
+      transition: width .35s ease;
+    }
+
+    .q{
+      font-weight:800;
+      font-size: 1.05rem;
+      margin: 8px 0 12px;
+    }
+    .options{ display:grid; gap:10px; }
+    .opt{
+      text-align:left;
+      width:100%;
+      padding: 12px 12px;
+      border-radius: 16px;
+      border: 1px solid var(--stroke);
+      background: rgba(255,255,255,.06);
+      color: var(--text);
+      font-weight: 700;
+      cursor:pointer;
+      transition: transform .12s ease, background .12s ease, border-color .12s ease;
+    }
+    .opt:active{ transform: scale(.99); }
+    .opt.correct{ background: rgba(70, 255, 170, .16); border-color: rgba(70,255,170,.35); }
+    .opt.wrong{ background: rgba(255, 60, 90, .16); border-color: rgba(255,60,90,.35); }
+
+    .note{
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 16px;
+      border: 1px dashed rgba(247,215,122,.45);
+      background: rgba(247,215,122,.10);
+      color: rgba(255,255,255,.92);
+      display:none;
+    }
+    .note.show{ display:block; animation: in .4s ease both; }
+
+    /* Contador */
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .stat{
+      border-radius: 18px;
+      border: 1px solid var(--stroke);
+      background: rgba(255,255,255,.06);
+      padding: 12px;
+    }
+    .stat .num{
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: var(--gold);
+      letter-spacing:.5px;
+    }
+    .stat .lbl{ color: var(--muted); font-size:.85rem; margin-top:4px; }
+
+    /* Galeria */
+    .gallery{
+      display:grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .ph{
+      position:relative;
+      border-radius: 18px;
+      overflow:hidden;
+      border: 1px solid var(--stroke);
+      background: rgba(255,255,255,.06);
+      aspect-ratio: 1/1;
+      cursor:pointer;
+    }
+    .ph img{
+      width:100%; height:100%;
+      object-fit: cover;
+      transform: scale(1.01);
+      transition: transform .22s ease;
+      display:block;
+    }
+    .ph:active img{ transform: scale(1.07); }
+
+    /* Lightbox */
+    .lightbox{
+      position:fixed; inset:0; z-index:999;
+      background: rgba(0,0,0,.72);
+      display:none;
+      align-items:center; justify-content:center;
+      padding: 14px;
+    }
+    .lightbox.show{ display:flex; }
+    .lightbox .inner{
+      max-width: 92vw;
+      max-height: 80vh;
+      border-radius: 18px;
+      overflow:hidden;
+      border: 1px solid rgba(255,255,255,.22);
+      box-shadow: 0 30px 90px rgba(0,0,0,.55);
+      background: rgba(255,255,255,.05);
+    }
+    .lightbox img{ width:100%; height:100%; object-fit: contain; display:block; }
+
+    /* Navegação inferior */
+    .nav{
+      position:fixed; left:0; right:0; bottom:0; z-index:20;
+      padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+      background: linear-gradient(180deg, rgba(0,0,0,0), rgba(0,0,0,.35));
+      backdrop-filter: blur(10px);
+      display:flex; gap:10px; justify-content:center;
+    }
+    .nav .btn{ flex:1; max-width: 240px; justify-content:center; }
+
+    /* Carta */
+    .letter{
+      line-height: 1.55;
+      color: rgba(255,255,255,.92);
+      font-size: 1rem;
+      white-space: pre-wrap;
+    }
+    .sig{
+      margin-top: 12px;
+      color: var(--gold);
+      font-family: "Great Vibes", cursive;
+      font-size: 2rem;
+    }
+
+    .tiny{ margin-top: 12px; color: rgba(255,255,255,.7); font-size:.85rem; }
+
+    @media (max-width: 360px){
+      .grid{ grid-template-columns: 1fr; }
+      .gallery{ grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="bg" aria-hidden="true">
+    <div class="glow"></div>
+  </div>
+
+  <!-- Música opcional -->
+  <audio id="music" loop preload="none">
+    <!-- Troque por um arquivo seu. Ex: assets/music.mp3 -->
+    <source src="assets/music.mp3" type="audio/mpeg">
+  </audio>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="icon">❤️</div>
+      <div>Surpresa</div>
+    </div>
+
+    <button class="btn ghost" id="musicBtn" type="button">
+      <span id="musicIcon">▶</span> Música
+    </button>
+  </header>
+
+  <main class="wrap" id="app">
+    <!-- START -->
+    <section class="view active" id="v-start">
+      <div class="card">
+        <p class="kicker">Hoje é dia de comemorar</p>
+        <h1 class="title">Feliz aniversário, meu amor ❤️</h1>
+        <p class="subtitle">Preparei uma pequena surpresa para você.</p>
+        <button class="btn primary" id="startBtn" type="button">Começar a surpresa</button>
+        <div class="tiny">Toque na tela para “explodir” corações 😌</div>
+      </div>
+    </section>
+
+    <!-- QUIZ -->
+    <section class="view" id="v-quiz">
+      <div class="card">
+        <div class="row">
+          <div class="pill" id="quizMeta">Pergunta 1/3</div>
+          <div class="pill">Corações: <b id="hearts">0</b></div>
+        </div>
+
+        <div class="progress" aria-label="Progresso do quiz">
+          <div id="bar"></div>
+        </div>
+
+        <div class="q" id="qText"></div>
+        <div class="options" id="opts"></div>
+
+        <div class="note" id="note"></div>
+      </div>
+    </section>
+
+    <!-- COUNTER -->
+    <section class="view" id="v-counter">
+      <div class="card">
+        <p class="kicker">Modo fofo ativado</p>
+        <h2 style="margin:0 0 8px; font-weight:900;">Estamos juntos há</h2>
+        <p class="muted" style="margin:0;">(atualizando em tempo real)</p>
+
+        <div class="grid" style="margin-top:14px;">
+          <div class="stat">
+            <div class="num" id="y">1</div>
+            <div class="lbl">ano</div>
+          </div>
+          <div class="stat">
+            <div class="num" id="d">12</div>
+            <div class="lbl">dias</div>
+          </div>
+          <div class="stat">
+            <div class="num" id="h">0</div>
+            <div class="lbl">horas</div>
+          </div>
+          <div class="stat">
+            <div class="num" id="m">0</div>
+            <div class="lbl">minutos</div>
+          </div>
+          <div class="stat" style="grid-column: 1 / -1;">
+            <div class="num" id="s">0</div>
+            <div class="lbl">segundos</div>
+          </div>
+        </div>
+
+        <div class="tiny" style="margin-top:14px;">
+          Você desbloqueou minha carta de amor no quiz. 😏
+        </div>
+      </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section class="view" id="v-gallery">
+      <div class="card">
+        <p class="kicker">Memórias</p>
+        <h2 style="margin:0 0 6px; font-weight:900;">Nossa galeria</h2>
+        <p class="muted" style="margin:0;">Toque numa foto para ampliar.</p>
+
+        <div class="gallery" id="gallery"></div>
+
+        <div class="tiny">
+          Para trocar as fotos: coloque arquivos em <b>assets/</b> e edite a lista no JS.
+        </div>
+      </div>
+    </section>
+
+    <!-- LETTER -->
+    <section class="view" id="v-letter">
+      <div class="card">
+        <p class="kicker">Carta</p>
+        <h2 style="margin:0 0 10px; font-weight:900;">Você desbloqueou minha carta de amor 💌</h2>
+
+        <div class="letter" id="letter">
+Hoje é seu aniversário, mas quem ganhou o presente fui eu, por ter você na minha vida.
+
+Estar com você nesses 1 ano e 12 dias foi uma das melhores coisas que já me aconteceu.
+
+Cada momento com você, cada risada, cada abraço, fazem meu mundo ser melhor.
+
+Obrigado por existir, por caminhar comigo e por ser quem você é.
+
+Eu te amo mais do que palavras conseguem explicar.
+        </div>
+
+        <div class="sig" id="sig">— Sua pessoa ❤️</div>
+      </div>
+    </section>
+
+    <!-- END -->
+    <section class="view" id="v-end">
+      <div class="card" style="text-align:center;">
+        <p class="kicker">Fim (mas não do nosso amor)</p>
+        <div class="title" style="margin: 8px 0 10px;">Eu te amo ❤️</div>
+        <p class="subtitle" style="margin:0 0 14px;">Feliz aniversário.</p>
+
+        <button class="btn gold" id="againBtn" type="button">Jogar de novo</button>
+        <div class="tiny">Toque na tela e vê os corações tomarem conta 😄</div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-label="Visualização de foto">
+    <div class="inner">
+      <img id="lightboxImg" alt="Foto ampliada" />
+    </div>
+  </div>
+
+  <!-- Nav -->
+  <nav class="nav" aria-label="Navegação">
+    <button class="btn ghost" id="backBtn" type="button">Voltar</button>
+    <button class="btn primary" id="nextBtn" type="button">Próximo</button>
+  </nav>
+
+  <script>
+    /**********************
+     * 1) ÁREA FÁCIL DE EDITAR
+     **********************/
+    const CONFIG = {
+      // Você pode ajustar a data real aqui (o contador usa esta data).
+      // Coloque a data/hora em que começaram a namorar:
+      // Ex: "2025-02-20T21:30:00-03:00"
+      relationshipStartISO: "2025-02-20T00:00:00-03:00",
+
+      // Quiz (você pode trocar perguntas, opções e o índice da correta)
+      quiz: [
+        {
+          q: "O que eu mais amo em você?",
+          options: ["Seu sorriso", "Seu abraço", "Seu jeito comigo", "Todas as anteriores"],
+          correctIndex: 3
+        },
+        {
+          q: "Qual foi um dos nossos momentos mais especiais?",
+          options: [
+            "Um dia simples que virou inesquecível",
+            "Uma viagem/rolê que a gente nunca esquece",
+            "Uma conversa que mudou tudo",
+            "Todos — porque com você tudo vira especial"
+          ],
+          correctIndex: 3
+        },
+        {
+          q: "Quem ama mais?",
+          options: ["Eu", "Você", "Nós dois", "Amor infinito"],
+          correctIndex: 3
+        }
+      ],
+
+      // Fotos da galeria (coloque as imagens em assets/)
+      // Troque pelos seus arquivos:
+      photos: [
+        "assets/photo1.jpg",
+        "assets/photo2.jpg",
+        "assets/photo3.jpg",
+        "assets/photo4.jpg"
+      ],
+
+      // Assinatura da carta
+      signature: "— Sua pessoa ❤️"
+    };
+
+    /**********************
+     * 2) APP / NAVEGAÇÃO
+     **********************/
+    const views = ["v-start","v-quiz","v-counter","v-gallery","v-letter","v-end"];
+    let current = 0;
+
+    const $ = (id) => document.getElementById(id);
+
+    function show(i){
+      current = Math.max(0, Math.min(views.length-1, i));
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      $(views[current]).classList.add("active");
+
+      // Ajusta botões
+      $("backBtn").style.opacity = current === 0 ? 0.35 : 1;
+      $("backBtn").style.pointerEvents = current === 0 ? "none" : "auto";
+      $("nextBtn").textContent = current === views.length-1 ? "Finalizar" : "Próximo";
+
+      // Regras: só liberar Letter depois do quiz completo
+      if(views[current] === "v-letter" && !state.letterUnlocked){
+        // Se tentar ir pra carta sem desbloquear, manda pro quiz
+        show(1);
+        toast("Ei 😏 primeiro desbloqueia a carta no quiz!");
+      }
+
+      // Confete de corações no final
+      if(views[current] === "v-end"){
+        burstHearts(window.innerWidth/2, window.innerHeight*0.4, 18);
+      }
+    }
+
+    $("backBtn").addEventListener("click", () => show(current - 1));
+    $("nextBtn").addEventListener("click", () => {
+      if(current === views.length-1) show(0);
+      else show(current + 1);
+    });
+
+    $("startBtn").addEventListener("click", () => show(1));
+    $("againBtn")?.addEventListener("click", () => resetGame());
+
+    /**********************
+     * 3) CORAÇÕES (toque)
+     **********************/
+    function spawnFloatingHeart(){
+      const el = document.createElement("div");
+      el.className = "heart";
+      el.textContent = Math.random() > 0.15 ? "❤️" : "💗";
+      const left = Math.random() * 100;
+      el.style.left = left + "vw";
+      el.style.bottom = (-10 + Math.random()*20) + "vh";
+      el.style.fontSize = (16 + Math.random()*18) + "px";
+      const dur = 8 + Math.random()*8;
+      el.style.animationDuration = dur + "s";
+      el.style.opacity = (0.45 + Math.random()*0.45).toFixed(2);
+      document.querySelector(".bg").appendChild(el);
+      setTimeout(() => el.remove(), (dur*1000) + 200);
+    }
+    setInterval(spawnFloatingHeart, 550);
+
+    function burstHearts(x, y, n=10){
+      for(let i=0;i<n;i++){
+        const el = document.createElement("div");
+        el.className = "heart";
+        el.textContent = Math.random() > 0.25 ? "❤️" : "💛";
+        el.style.left = (x + (Math.random()*80-40)) + "px";
+        el.style.top = (y + (Math.random()*60-30)) + "px";
+        el.style.bottom = "auto";
+        el.style.position = "fixed";
+        el.style.fontSize = (18 + Math.random()*18) + "px";
+        const dur = 1.4 + Math.random()*1.0;
+        el.style.animation = `pop ${dur}s ease-out forwards`;
+        el.style.opacity = 1;
+        document.body.appendChild(el);
+
+        setTimeout(()=>el.remove(), dur*1000 + 50);
+      }
+    }
+
+    // Animação pop (inject)
+    const popStyle = document.createElement("style");
+    popStyle.textContent = `
+      @keyframes pop {
+        from { transform: translateY(0) scale(.9); opacity: 1; }
+        to   { transform: translateY(-140px) scale(1.3); opacity: 0; }
+      }
+    `;
+    document.head.appendChild(popStyle);
+
+    // Clique/toque em qualquer lugar: coraçãozinho
+    document.addEventListener("pointerdown", (e) => {
+      // não explodir ao clicar no lightbox aberto
+      if($("lightbox").classList.contains("show")) return;
+      burstHearts(e.clientX, e.clientY, 7);
+    });
+
+    /**********************
+     * 4) QUIZ
+     **********************/
+    const state = {
+      qIndex: 0,
+      hearts: 0,
+      letterUnlocked: false
+    };
+
+    const qText = $("qText");
+    const opts = $("opts");
+    const bar = $("bar");
+    const meta = $("quizMeta");
+    const heartsEl = $("hearts");
+    const note = $("note");
+
+    function renderQuestion(){
+      const total = CONFIG.quiz.length;
+      const q = CONFIG.quiz[state.qIndex];
+
+      meta.textContent = `Pergunta ${state.qIndex+1}/${total}`;
+      bar.style.width = `${(state.qIndex/total)*100}%`;
+
+      qText.textContent = q.q;
+      opts.innerHTML = "";
+      note.classList.remove("show");
+
+      q.options.forEach((txt, idx) => {
+        const b = document.createElement("button");
+        b.className = "opt";
+        b.type = "button";
+        b.textContent = txt;
+        b.addEventListener("click", () => choose(idx, b));
+        opts.appendChild(b);
+      });
+    }
+
+    function choose(idx, btn){
+      const q = CONFIG.quiz[state.qIndex];
+      const buttons = [...opts.querySelectorAll(".opt")];
+      buttons.forEach(b => b.disabled = true);
+
+      const correct = idx === q.correctIndex;
+      if(correct){
+        btn.classList.add("correct");
+        state.hearts += 1;
+        heartsEl.textContent = state.hearts;
+        burstHearts(window.innerWidth/2, window.innerHeight*0.35, 10);
+        note.textContent = "Acertou 😌 +1 coração liberado!";
+      } else {
+        btn.classList.add("wrong");
+        buttons[q.correctIndex].classList.add("correct");
+        note.textContent = "Hmm... resposta errada 😏 mas eu te perdoo (só dessa vez).";
+      }
+      note.classList.add("show");
+
+      setTimeout(() => {
+        const last = state.qIndex === CONFIG.quiz.length-1;
+        if(!last){
+          state.qIndex += 1;
+          renderQuestion();
+        } else {
+          bar.style.width = `100%`;
+          state.letterUnlocked = true;
+          toast("Você desbloqueou minha carta de amor 💌");
+          show(2);
+        }
+      }, 950);
+    }
+
+    /**********************
+     * 5) CONTADOR (1 ano e 12 dias + relógio)
+     **********************/
+    const startDate = new Date(CONFIG.relationshipStartISO);
+
+    function pad2(n){ return String(n).padStart(2,"0"); }
+
+    function tickCounter(){
+      const now = new Date();
+      let diff = Math.max(0, now - startDate);
+
+      // segundos totais
+      const totalSeconds = Math.floor(diff/1000);
+
+      // horas/min/seg do "resto"
+      const seconds = totalSeconds % 60;
+      const totalMinutes = Math.floor(totalSeconds/60);
+      const minutes = totalMinutes % 60;
+      const totalHours = Math.floor(totalMinutes/60);
+      const hours = totalHours % 24;
+
+      // Para "anos" e "dias": use aproximacao sólida por data de calendário
+      // (mais bonito do que dividir por 365.25)
+      const a = new Date(startDate);
+      let years = 0;
+      while(true){
+        const next = new Date(a);
+        next.setFullYear(next.getFullYear()+1);
+        if(next <= now){
+          a.setFullYear(a.getFullYear()+1);
+          years++;
+        } else break;
+      }
+
+      let days = Math.floor((now - a) / (1000*60*60*24));
+
+      $("y").textContent = years;
+      $("d").textContent = days;
+      $("h").textContent = pad2(hours);
+      $("m").textContent = pad2(minutes);
+      $("s").textContent = pad2(seconds);
+    }
+    setInterval(tickCounter, 1000);
+    tickCounter();
+
+    /**********************
+     * 6) GALERIA + LIGHTBOX
+     **********************/
+    const g = $("gallery");
+    const lb = $("lightbox");
+    const lbImg = $("lightboxImg");
+
+    function buildGallery(){
+      g.innerHTML = "";
+      CONFIG.photos.forEach((src) => {
+        const ph = document.createElement("div");
+        ph.className = "ph";
+        const img = document.createElement("img");
+        img.loading = "lazy";
+        img.alt = "Foto do casal";
+        img.src = src;
+        ph.appendChild(img);
+        ph.addEventListener("click", () => {
+          lbImg.src = src;
+          lb.classList.add("show");
+        });
+        g.appendChild(ph);
+      });
+    }
+
+    lb.addEventListener("click", () => lb.classList.remove("show"));
+
+    /**********************
+     * 7) MÚSICA (play/pause)
+     **********************/
+    const music = $("music");
+    const musicBtn = $("musicBtn");
+    const musicIcon = $("musicIcon");
+    let musicOn = false;
+
+    async function toggleMusic(){
+      try{
+        if(!musicOn){
+          await music.play();
+          musicOn = true;
+          musicIcon.textContent = "⏸";
+          toast("Música ligada 🎶");
+        } else {
+          music.pause();
+          musicOn = false;
+          musicIcon.textContent = "▶";
+          toast("Música pausada");
+        }
+      }catch(e){
+        toast("Coloque um arquivo em assets/music.mp3 (ou toque de novo).");
+      }
+    }
+    musicBtn.addEventListener("click", toggleMusic);
+
+    /**********************
+     * 8) TOAST (mensagens rápidas)
+     **********************/
+    let toastEl;
+    function toast(msg){
+      if(!toastEl){
+        toastEl = document.createElement("div");
+        toastEl.style.cssText = `
+          position: fixed; left: 50%; bottom: 88px; transform: translateX(-50%);
+          max-width: 92vw; padding: 10px 12px; z-index: 9999;
+          background: rgba(0,0,0,.45); border: 1px solid rgba(255,255,255,.18);
+          border-radius: 999px; color: rgba(255,255,255,.92);
+          backdrop-filter: blur(10px); font-weight: 700; font-size: .92rem;
+          box-shadow: 0 18px 50px rgba(0,0,0,.35);
+          opacity:0; transition: opacity .2s ease, transform .2s ease;
+        `;
+        document.body.appendChild(toastEl);
+      }
+      toastEl.textContent = msg;
+      toastEl.style.opacity = 1;
+      toastEl.style.transform = "translateX(-50%) translateY(0)";
+      clearTimeout(toastEl._t);
+      toastEl._t = setTimeout(()=>{
+        toastEl.style.opacity = 0;
+        toastEl.style.transform = "translateX(-50%) translateY(6px)";
+      }, 1800);
+    }
+
+    /**********************
+     * 9) RESET / INIT
+     **********************/
+    function resetGame(){
+      state.qIndex = 0;
+      state.hearts = 0;
+      state.letterUnlocked = false;
+      heartsEl.textContent = "0";
+      $("bar").style.width = "0%";
+      renderQuestion();
+      show(1);
+    }
+
+    // Inicializa
+    $("sig").textContent = CONFIG.signature;
+    buildGallery();
+    renderQuestion();
+
+    // Deixa a navegação “inteligente”
+    // No start, esconda "Voltar"
+    show(0);
+  </script>
+</body>
+</html>
