@@ -326,7 +326,7 @@
   <!-- Música opcional -->
   <audio id="music" loop preload="none">
     <!-- Troque por um arquivo seu. Ex: assets/music.mp3 -->
-    <source src="assets/music.mp3" type="audio/mpeg">
+    <source id="musicSrc" src="assets/music.mp3" type="audio/mpeg">
   </audio>
 
   <header class="topbar">
@@ -416,9 +416,6 @@
 
         <div class="gallery" id="gallery"></div>
 
-        <div class="tiny">
-          Para trocar as fotos: coloque arquivos em <b>assets/</b> e edite a lista no JS.
-        </div>
       </div>
     </section>
 
@@ -478,7 +475,7 @@ Eu te amo mais do que palavras conseguem explicar.
       // Você pode ajustar a data real aqui (o contador usa esta data).
       // Coloque a data/hora em que começaram a namorar:
       // Ex: "2025-02-20T21:30:00-03:00"
-      relationshipStartISO: "2025-02-20T00:00:00-03:00",
+      relationshipStartISO: "2025-02-21T00:00:00-03:00",
 
       // Quiz (você pode trocar perguntas, opções e o índice da correta)
       quiz: [
@@ -524,6 +521,12 @@ Eu te amo mais do que palavras conseguem explicar.
     let current = 0;
 
     const $ = (id) => document.getElementById(id);
+
+    // Resolve caminhos relativos de forma segura (mesmo se abrirem o site sem "/" no final)
+    const BASE = new URL("./", location.href);
+    function resolveAsset(path){
+      return new URL(path, BASE).href;
+    }
 
     function show(i){
       current = Math.max(0, Math.min(views.length-1, i));
@@ -742,10 +745,10 @@ Eu te amo mais do que palavras conseguem explicar.
         const img = document.createElement("img");
         img.loading = "lazy";
         img.alt = "Foto do casal";
-        img.src = src;
+        img.src = resolveAsset(src);
         ph.appendChild(img);
         ph.addEventListener("click", () => {
-          lbImg.src = src;
+          lbImg.src = resolveAsset(src);
           lb.classList.add("show");
         });
         g.appendChild(ph);
@@ -824,6 +827,14 @@ Eu te amo mais do que palavras conseguem explicar.
 
     // Inicializa
     $("sig").textContent = CONFIG.signature;
+
+    // Música: garante caminho correto no GitHub Pages
+    const musicSrcEl = document.getElementById("musicSrc");
+    if(musicSrcEl){
+      musicSrcEl.src = resolveAsset("assets/music.mp3");
+      music.load();
+    }
+
     buildGallery();
     renderQuestion();
 
